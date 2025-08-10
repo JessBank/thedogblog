@@ -1,0 +1,52 @@
+<html>
+<main>
+    <%- include("partials/header.ejs") %>
+        <section class="blogInfo">
+            <div class="blogTitle">
+                <h1 class="typewriter">
+                    <%= title %>
+                </h1>
+                <h3>Category: <%= category %>
+                </h3>
+                <p>Published: <%= date %>
+                </p>
+                <div class="editBlogBtns">
+                    <a href="/editBlog/<%= blog.id %>" class="greenBtn">Edit</a>
+                    <form action="/delete" method="POST">
+                        <input type="hidden" name="id" value="<%= blog.id %>">
+                        <button type="submit" class="remove-btn" style="width: 8vw;">Delete</button>
+                    </form>
+                </div>
+            </div>
+            <div>
+                <% if (image) { %>
+                    <img src="<%=  image %>" alt="<%= title %>" class="blogImg">
+                    <% } else {%>
+                        <img src="/images/Dog portrait.jpg" alt="Dog in Jacket" class="blogImg">
+                        <% } %>
+            </div>
+
+        </section>
+
+        <section class="blogContent">
+            <p style="white-space: pre-wrap;">
+                <%= content %>
+            </p>
+        </section>
+
+        <%- include("partials/footer.ejs") %>
+
+</main>
+
+
+<script>
+  document.getElementById('deleteForm').addEventListener('click', function (e) {
+    const confirmed = confirm('Are you sure you want to delete this blog post? This action cannot be undone.');
+    if (!confirmed) {
+      e.preventDefault(); // cancel form submission
+    }
+  });
+</script>
+
+
+</html>

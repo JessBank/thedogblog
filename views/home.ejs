@@ -1,0 +1,108 @@
+<%- include("partials/header.ejs") %>
+
+    <main class="home">
+        <div class="hero">
+            <img src="/images/Dogs in bed.jpg" alt="Dogs in Bed" class="heroImg">
+            <div class="heading">
+                <h1 class="typewriter">The Dog Blog</h1>
+            </div>
+            <div class="subtitle">
+                <h2>For the Love of Dogs and Their Humans.</h2>
+            </div>
+        </div>
+
+
+        <div class="position-sticky" id="sideBar">
+            <div class="p-4 bg-body-tertiary rounded">
+                <h4 class="fst-italic">About</h4>
+                <p class="mb-0">Celebrating dogs and the humans who love them — with tips, stories, and plenty of tail
+                    wags. 🐶💛</p>
+            </div>
+            <div>
+                <h4 class="fst-italic">Trending</h4>
+                <ul class="list-unstyled">
+                    <li> <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top"
+                            href="#"> <svg aria-hidden="true" class="bd-placeholder-img " height="96"
+                                preserveAspectRatio="xMidYMid slice" width="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100%" height="100%" fill="#777"></rect>
+                            </svg>
+                            <div class="col-lg-8">
+                                <h6 class="mb-0">Example blog post title</h6> <small class="text-body-secondary">January
+                                    15, 2024</small>
+                            </div>
+                        </a> </li>
+                    <li> <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top"
+                            href="#"> <svg aria-hidden="true" class="bd-placeholder-img " height="96"
+                                preserveAspectRatio="xMidYMid slice" width="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100%" height="100%" fill="#777"></rect>
+                            </svg>
+                            <div class="col-lg-8">
+                                <h6 class="mb-0">This is another blog post title</h6> <small
+                                    class="text-body-secondary">January 14, 2024</small>
+                            </div>
+                        </a> </li>
+                    <li> <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top"
+                            href="#"> <svg aria-hidden="true" class="bd-placeholder-img " height="96"
+                                preserveAspectRatio="xMidYMid slice" width="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100%" height="100%" fill="#777"></rect>
+                            </svg>
+                            <div class="col-lg-8">
+                                <h6 class="mb-0">Longer blog post title: This one has multiple lines!</h6> <small
+                                    class="text-body-secondary">January 13, 2024</small>
+                            </div>
+                        </a> </li>
+                </ul>
+            </div>
+            <div class="newblogDiv w-100 mt-3">
+                <a href="/newBlog" class="newBlog">Add Blog</a>
+            </div>
+        </div>
+
+
+        <div class="album py-5 bg-body-tertiary">
+            <div class="container">
+                <h2>All blogs</h2>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+                    <% blogs.forEach(blog=> { %>
+                        <div class="col">
+                            <div class="card shadow-sm h-100">
+                                <% if (blog.image) { %>
+                                    <img src="<%= blog.image %>" class="card-img-top" alt="Blog Image"
+                                        style="height: 225px; object-fit: cover;">
+                                    <% } else { %>
+                                        <svg class="bd-placeholder-img card-img-top" width="100%" height="225"
+                                            xmlns="http://www.w3.org/2000/svg" role="img"
+                                            preserveAspectRatio="xMidYMid slice" focusable="false">
+                                            <title>Placeholder</title>
+                                            <rect width="100%" height="100%" fill="#55595c"></rect>
+                                            <text x="50%" y="50%" fill="#eceeef" dy=".3em">No Image</text>
+                                        </svg>
+                                        <% } %>
+                                            <div class="card-body d-flex flex-column">
+                                                <h5 class="card-title">
+                                                    <%= blog.title %>
+                                                </h5>
+                                                <p class="card-text">
+                                                    <%= blog.content.substring(0, 100) %>...
+                                                </p>
+                                                <small class="text-muted mb-2">
+                                                    <%= blog.date %> · <%= blog.category %>
+                                                </small>
+                                                <div class="mt-auto d-flex justify-content-between align-items-center">
+                                                    <a href="/viewBlog/<%= blog.id %>"
+                                                        class="btn btn-sm btn-outline-primary">View</a>
+                                                </div>
+                                            </div>
+                            </div>
+                        </div>
+                        <% }) %>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+
+
+    <%- include("partials/footer.ejs") %>

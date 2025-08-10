@@ -1,0 +1,391 @@
+header{
+    background-color: #005b46 !important;
+    color: #fdf9f0 !important;
+    font-family: Nunito !important;
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+
+}
+
+.nav-scroller{
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+    background-color: #fdf9f0;
+}
+
+nav{
+    position: sticky;
+    top: 0px;
+    z-index: 999;
+}
+
+
+.blog-header-logo{
+    color: #fdf9f0 !important;
+    font-family: Nunito !important;
+}
+
+.link-secondary {
+    color: #fdf9f0 !important;
+    font-family: Nunito !important;
+}
+
+.nav-item {
+    color: #005b46 !important;
+    font-family: Nunito !important;
+    
+}
+
+footer {
+    background-color: #005b46 !important;
+    margin-bottom: 0 !important;
+}
+
+.text-body-secondary {
+    color: #fdf9f0 !important;
+}
+
+.dogIcon {
+    border-radius: 55% !important;
+}
+
+.hero {
+    width: 100%;
+    max-width: 100vw;
+    min-height: 60vh;
+    position: relative;
+}
+
+.heroImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(40% 10%, 40% 0%, 100% 0%, 100% 90%, 40% 90%, 40% 100%, 0% 100%, 0% 10%);
+    margin: 0;
+}
+
+body{
+    background-color: #fdf9f0;
+    color: #005b46;
+    font-family: Nunito;
+}
+
+.heading{
+    position: absolute;
+    top: 4px;
+    left: 5vw;
+    text-align: left;
+    
+}
+
+h1{
+    font-weight: 700;
+    font-size: 48px;
+}
+
+
+.subtitle{
+    position: absolute;
+    bottom: 0px;
+    left: 45%;
+    text-align: center;
+}
+
+#sideBar {
+  top: 2rem;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 32px;
+  gap: 24px;
+}
+
+.newBlog{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 44px;
+    background-color: #005b46;
+    color: #fdf9f0;
+    border-radius: 8px;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.newblogDiv{
+    width: 100%;
+}
+
+.album{
+    background-color: #fdf9f0 !important;
+}
+
+.blogForm{
+    height: 100%;
+}
+
+.signUpBtn{
+    color: #fdf9f0 !important;
+    border-color: #fdf9f0 !important;
+}
+
+#newBlogH1{
+    padding-left: 58px;
+    padding-top: 32px;
+    padding-bottom: 18px;
+    display: flex;
+    align-content: center;
+}
+
+input {
+    height: 44px;
+    background-color: #005b46;
+    color: #fdf9f0;
+    border-radius: 8px;
+}
+
+.form-select{
+    margin-bottom: 12px;
+}
+
+.blogTitle{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 40vw;
+    padding-left: 24px;
+    text-align: center;
+}
+
+.blogImg{
+    height: 50vh;
+    max-width: 50vw;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    margin-left: auto;
+}
+
+.blogInfo{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.blogContent{
+    padding: 48px 142px 48px 142px;
+}
+
+.editBlogBtns{
+    display: flex;
+    justify-content: center;
+    padding-top: 32px;
+    gap: 12px;
+    padding-left: 12px;
+}
+
+.greenBtn{
+    width: 8vw;
+    height: 48px;
+    background: #005b46;
+    color: #fdf9f0;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    transition: background 0.2s ease;
+    text-align: center;
+    text-emphasis: none;
+}
+
+#submitBtn{
+    height: 48px;
+    width: 20vw;
+    background: #005b46;
+    color: #fdf9f0;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/*file uploader styling*/
+.upload-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+    max-height: fit-content;
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+}
+
+.upload-title {
+    text-align: center;
+    color: #005b46;
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.upload-area {
+    border: 3px dashed #cbd5e0;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: #f8fafc;
+    position: relative;
+}
+
+.upload-area:hover {
+    border-color: #005b46;
+    background: #f1f5f9;
+    transform: translateY(-2px);
+}
+
+.upload-area.dragover {
+    border-color: #005b46;
+    background: #e6f3ff;
+    transform: scale(1.02);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: #a0aec0;
+    margin-bottom: 1rem;
+}
+
+.upload-text {
+    color: #005b46;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.upload-subtext {
+    color: #a0aec0;
+    font-size: 0.9rem;
+}
+
+.file-input {
+    display: none;
+}
+
+.preview-container {
+    margin-top: 2rem;
+    display: none;
+}
+
+.preview-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.image-info {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #4a5568;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.info-row:last-child {
+    margin-bottom: 0;
+}
+
+.remove-btn {
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    transition: background 0.2s ease;
+    width: 100%;
+}
+
+.remove-btn:hover {
+    background: #c53030;
+}
+
+.galleryBlogTitle {
+    display: none;
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    color: white;
+    z-index: 2;
+}
+
+.galleryImg:hover .galleryBlogTitle {
+    display: block;
+    cursor: pointer;
+}
+
+.galleryImg {
+    position: relative; 
+    overflow: hidden;
+}
+
+.galleryImg::after {
+    content: "";
+    position: absolute;
+    inset: 0; /* top: 0; right: 0; bottom: 0; left: 0 */
+    background: rgba(0, 0, 0, 0); /* transparent initially */
+    transition: 0.3s ease;
+    z-index: 1; /* behind text */
+}
+
+.galleryImg:hover::after {
+    background: rgba(0, 0, 0, 0.5); /* 50% dark overlay */
+    cursor: pointer;
+}
+
+
+h1.typewriter {
+  overflow: hidden; /* Ensures the content is not revealed until the animation */
+  white-space: nowrap; /* Keeps the content on a single line */
+  margin: 0 auto; /* Gives that scrolling effect as the typing happens */
+  animation: 
+    typing 1.5s steps(40, end),
+    blink-caret .75s step-end infinite;
+}
+
+/* The typing effect */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .upload-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    
+    .upload-area {
+        padding: 1.5rem;
+    }
+}
+

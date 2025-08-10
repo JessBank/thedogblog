@@ -1,0 +1,200 @@
+<html>
+
+<%- include("partials/header.ejs") %>
+    <main class="addBlogPage">
+        <div id="newBlogH1">
+            <h1>Create a Blog Below</h1>
+        </div>
+        <div class="addBlogContent">
+            <section class="sectionContainer">
+                <% if (typeof id !=='undefined' && id) { %>
+                    <form action="/update" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="id" value="<%= id %>">
+                        <% } else { %>
+                            <form action="/submit" method="POST" enctype="multipart/form-data">
+                                <% } %>
+                                    <div class="w-75 p-3 blogForm">
+                                        <label for="exampleFormControlInput1" class="form-label">Category</label>
+                                        <select class="form-select" name="category">
+                                            <% if (typeof category==='undefined' ) { %>
+                                                <option selected>Select one..</option>
+                                                <% } %>
+                                                    <option value="Training" <%=category==="Training" ? "selected" : ""
+                                                        %>>Training
+                                                    </option>
+                                                    <option value="Health" <%=category==="Health" ? "selected" : "" %>
+                                                        >Health</option>
+                                                    <option value="Food" <%=category==="Food" ? "selected" : "" %>
+                                                        >Food</option>
+                                                    <option value="Lifestyle" <%=category==="Lifestyle" ? "selected"
+                                                        : "" %>>Lifestyle
+                                                    </option>
+                                                    <option value="Stories" <%=category==="Stories" ? "selected" : "" %>
+                                                        >Stories
+                                                    </option>
+                                                    <option value="Breeds" <%=category==="Breeds" ? "selected" : "" %>
+                                                        >Breeds</option>
+                                        </select>
+
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlInput1" class="form-label">Title</label>
+                                            <% if (typeof title !=='undefined' ) { %>
+                                                <input type="text" name="title" class="form-control"
+                                                    id="exampleFormControlInput1" placeholder="The Best Dog"
+                                                    value="<%= title %>">
+                                                <% } else { %>
+                                                    <input type="text" name="title" class="form-control"
+                                                        id="exampleFormControlInput1" placeholder="The Best Dog"
+                                                        value="">
+                                                    <% } %>
+
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="exampleFormControlTextarea1" class="form-label">Content</label>
+                                            <% if (typeof content !=='undefined' ) { %>
+                                                <textarea class="form-control" id="exampleFormControlTextarea1"
+                                                    name="content" rows="10"><%= content %></textarea>
+                                                <% } else { %>
+                                                    <textarea class="form-control" id="exampleFormControlTextarea1"
+                                                        name="content" rows="10"></textarea>
+                                                    <% } %>
+                                        </div>
+                                    </div>
+            </section>
+
+            <section class="upload-container">
+                <h3 class="upload-title">Upload Image</h3>
+
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text">Click to upload or drag and drop</div>
+                    <div class="upload-subtext">PNG, JPG, GIF up to 10MB</div>
+                </div>
+
+                <div class="preview-container" id="previewContainer">
+                    <img id="previewImage" class="preview-image" alt="Preview"
+                        src="<%= typeof image !== 'undefined' && image ? image : '' %>">
+                    <div class="image-info" id="imageInfo"></div>
+                    <button type="button" class="remove-btn" id="removeBtn">Remove Image</button>
+                </div>
+
+                <input type="hidden" id="removeImageFlag" name="removeImage" value="false">
+
+                <input type="file" id="fileInput" class="file-input" accept="image/*" name="image">
+            </section>
+
+            <div class="mb-3 text-center">
+                <% if (typeof id !=='undefined' && id) { %>
+                    <button type="update" id="updateBtn" class="btn btn-primary">Update</button>
+                    <% } else { %>
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Submit Blog</button>
+                        <% } %>
+
+
+
+            </div>
+            </form>
+        </div>
+
+        <%- include("partials/footer.ejs") %>
+
+    </main>
+
+
+
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const imgFile = document.getElementById('fileInput');
+            const previewContainer = document.getElementById('previewContainer');
+            const previewImg = document.getElementById('previewImage');
+            const uploadArea = document.getElementById('uploadArea');
+            const removeBtn = document.getElementById('removeBtn');
+            const imageInfo = document.getElementById('imageInfo');
+            const removeImageFlag = document.getElementById('removeImageFlag'); // Get the new hidden input
+
+            // Check if the page is being loaded with an existing image
+            function checkExistingImage() {
+                const src = previewImg.getAttribute('src');
+                if (src && src.trim() !== '') {
+                    previewContainer.style.display = 'block';
+                    uploadArea.style.display = 'none';
+                } else {
+                    previewContainer.style.display = 'none';
+                    uploadArea.style.display = 'block';
+                }
+            }
+
+            checkExistingImage();
+
+            if (uploadArea) {
+                // Highlight area on drag over
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.add('drag-over');
+                });
+
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.classList.remove('drag-over');
+                });
+
+                // Handle drop
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.remove('drag-over');
+                    const file = e.dataTransfer.files[0];
+                    if (file) handleFileSelect(file);
+                });
+
+                // Click to open file picker
+                uploadArea.addEventListener('click', () => {
+                    imgFile.click();
+                });
+
+                // File input change
+                imgFile.addEventListener('change', function () {
+                    if (this.files[0]) {
+                        handleFileSelect(this.files[0]);
+                    }
+                });
+            }
+
+            // Remove button functionality
+            removeBtn.addEventListener('click', function () {
+                // 💡 Set the hidden field's value to true
+                removeImageFlag.value = 'true';
+                // Then, reset the UI
+                resetUploader();
+            });
+
+            function handleFileSelect(file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    if (previewImg) previewImg.src = e.target.result;
+                    if (previewContainer) previewContainer.style.display = 'block';
+                    if (uploadArea) uploadArea.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function resetUploader() {
+                // Reset file input
+                imgFile.value = '';
+                // Clear the preview image
+                previewImg.src = '';
+                // Hide preview
+                previewContainer.style.display = 'none';
+                // Show upload area
+                uploadArea.style.display = 'block';
+            }
+        });
+
+
+    </script>
+
+
+</html>

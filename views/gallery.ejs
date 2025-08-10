@@ -1,0 +1,37 @@
+<%- include("partials/header.ejs") %>
+
+    <main>
+        <header class="py-5 text-center container">
+            <div class="row py-lg-5">
+                <div class="col-lg-6 col-md-8 mx-auto">
+                    <h1 class="fw-light typewriter">Gallery</h1>
+                </div>
+            </div>
+        </header>
+
+
+        <section>
+            <div class="container imgContainer" id="imageContainer">
+                <div class="row row-cols-1 row-cols-lg-3 align-items-stretch g-4 py-5 h-100">
+                    <% blogs.forEach(blog=> { %>
+                        <% if (blog.image) { %>
+                            <div class="col">
+                                <a href="/viewBlog/<%= blog.id %>" class="text-decoration-none">
+                                    <div class="card card-cover overflow-hidden text-bg-dark rounded-4 shadow-lg galleryImg h-100"
+                                        style="min-height: 300px; background-image: url('<%= blog.image %>'); background-size: cover; background-position: center;">
+                                        <div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
+                                            <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold galleryBlogTitle">
+                                                <%= blog.title %>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <% } %>
+                                <% }); %>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include("partials/footer.ejs") %>
